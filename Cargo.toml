@@ -1,0 +1,31 @@
+[package]
+name = "ika-oyatsu"
+version = "0.1.0"
+edition = "2024"
+authors = ["cet <cets021@gmail.com>"]
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+worker = { version = "0.9", features = ['http', 'axum'] }
+worker-macros = { version = "0.9", features = ['http'] }
+axum = { version = "0.8", default-features = false, features = ["query"] }
+tower-service = "0.3.3"
+anyhow = "1.0"
+chrono = { version = "0.4", features = ["serde"] }
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+strfmt = "0.2.5"
+strum = { version = "0.28", features = ["derive"] }
+tokio = { version = "1.53.1", default-features = false, features = ["sync"] }
+moelle = "0.1"
+moelle_a = { git = "https://github.com/cet-t/moelle_a", features = ["sfc"] }
+moelle_sample = { git = "https://github.com/cet-t/moelle_sample", features = [
+  "choice",
+] }
+
+[profile.release]
+lto = true
+codegen-units = 1

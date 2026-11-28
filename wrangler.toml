@@ -1,0 +1,17 @@
+name = "ika-oyatsu"
+main = "build/index.js"
+compatibility_date = "2026-11-28"
+
+[build]
+command = "cargo install -q \"worker-build@^0.9\" && worker-build --release"
+
+[assets]
+directory = "./public"
+
+[[r2_buckets]]
+binding = "IMAGES"
+bucket_name = "ika-oyatsu-images"
+
+[[routes]]
+pattern = "ika.oyatsu.party"
+custom_domain = true
